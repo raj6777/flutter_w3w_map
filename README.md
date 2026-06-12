@@ -9,15 +9,15 @@ A powerful and easy-to-use Flutter package that integrates **What3Words** (W3W) 
 
 ## 🌟 Features
 
-*   ** Seamless Integration**: A drop-in `W3WGoogleMap` widget that wraps `GoogleMap`.
-*   ** W3W Grid Rendering**: Automatically fetches and displays the What3Words grid lines as you move and zoom the map.
-*   ** Forward/Reverse Geocoding**:
+*   **Seamless Integration**: A drop-in `W3WGoogleMap` widget that wraps `GoogleMap`.
+*   **W3W Grid Rendering**: Automatically fetches and displays the What3Words grid lines as you move and zoom the map.
+*   **Forward/Reverse Geocoding**:
     *   Convert coordinates (Lat/Lng) to unique 3-word addresses (e.g., `///filled.count.soap`).
     *   Convert 3-word addresses back to precise coordinates.
-*   ** Interactive Map**: Tap anywhere on the map to instantly get the What3Words address for that exact 3m x 3m square.
-*   ** Customizable**: Easily style the grid lines (color, opacity) and customize the information overlay.
-*   ** Optimized Performance**: Built-in debouncing for grid updates to optimize API usage and ensure a smooth UI experience.
-*   **️ Clean Architecture**: Built using Clean Architecture principles (Domain, Data, Presentation) for robustness and maintainability.
+*   **Interactive Map**: Tap anywhere on the map to instantly get the What3Words address for that exact 3m x 3m square.
+*   **Customizable**: Easily style the grid lines (color, opacity) and customize the information overlay.
+*   **Optimized Performance**: Built-in debouncing for grid updates to optimize API usage and ensure a smooth UI experience.
+*   **️Clean Architecture**: Built using Clean Architecture principles (Domain, Data, Presentation) for robustness and maintainability.
 
 ---
 
@@ -34,12 +34,12 @@ Add `flutter_w3w_map` to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  flutter_w3w_map: ^1.0.0
+  flutter_w3w_map: ^1.0.2
 ```
 
 ---
 
-## 📖 Usage
+##  Usage
 
 ### 1. Initialize the Provider
 
@@ -77,7 +77,7 @@ W3WGoogleMap(
 
 ---
 
-## 🛠 Advanced Usage
+##  Advanced Usage
 
 ### Accessing W3W Data Programmatically
 
@@ -134,4 +134,4 @@ Contributions are welcome! If you find a bug or have a feature request, please o
 
 ##  Developed by
 
-Created with by the Raj shah
+Created by Raj Shah

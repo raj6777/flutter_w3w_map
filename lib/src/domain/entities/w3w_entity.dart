@@ -7,6 +7,7 @@ class W3WEntity {
   final String? language;
   final String? city;
   final String? state;
+  final String? address;
 
   W3WEntity({
     required this.words,
@@ -17,6 +18,7 @@ class W3WEntity {
     this.language,
     this.city,
     this.state,
+    this.address,
   });
 
   /// Returns formatted address with all available information

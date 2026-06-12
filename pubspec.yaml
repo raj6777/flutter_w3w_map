@@ -1,6 +1,6 @@
 name: flutter_w3w_map
 description: A Flutter package that integrates What3Words with Google Maps, allowing for easy 3-word address conversions and grid rendering.
-version: 1.0.0
+version: 1.0.2
 homepage: https://github.com/raj6777/flutter_w3w_map
 repository: https://github.com/raj6777/flutter_w3w_map
 
@@ -15,7 +15,6 @@ dependencies:
   google_maps_flutter: ^2.17.0
   geolocator: ^11.0.0
   permission_handler: ^11.4.0
-
   cupertino_icons: ^1.0.8
 
 dev_dependencies:

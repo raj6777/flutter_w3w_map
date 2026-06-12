@@ -55,6 +55,7 @@ class W3WGoogleMap extends StatefulWidget {
 class _W3WGoogleMapState extends State<W3WGoogleMap> {
   GoogleMapController? _mapController;
   Marker? _w3wMarker;
+  Marker? _staticMarker;
   double _currentZoom = 14;
   LatLng _currentCenter = const LatLng(0, 0);
 
@@ -76,6 +77,15 @@ class _W3WGoogleMapState extends State<W3WGoogleMap> {
     super.initState();
     _currentCenter = widget.initialCameraPosition.target;
     _currentZoom = widget.initialCameraPosition.zoom;
+    // Create initial marker at the initial camera position
+    _staticMarker = Marker(
+      markerId: const MarkerId('w3w_initial_location'),
+      position: widget.initialCameraPosition.target,
+      icon: BitmapDescriptor.defaultMarker,
+      infoWindow: const InfoWindow(
+        title: 'Initial Location',
+      ),
+    );
   }
 
   @override
@@ -168,14 +178,16 @@ class _W3WGoogleMapState extends State<W3WGoogleMap> {
               snippet: 'Lat: ${provider.result!.lat}, Lng: ${provider.result!.lng}',
             ),
           );
+          // Remove static marker when a new location is selected
+          _staticMarker = null;
         });
 
+        // Pan to new marker position while preserving current zoom level
         _mapController?.animateCamera(
-          CameraUpdate.newLatLngZoom(newMarkerPosition, 18),
+          CameraUpdate.newLatLng(newMarkerPosition),
         );
 
         _currentCenter = newMarkerPosition;
-        _currentZoom = 18;
         _updateGrid();
 
         if (widget.onW3WSelected != null) {
@@ -185,6 +197,11 @@ class _W3WGoogleMapState extends State<W3WGoogleMap> {
     }
 
     final Set<Marker> allMarkers = Set.from(widget.markers);
+    // Add static marker if available
+    if (_staticMarker != null) {
+      allMarkers.add(_staticMarker!);
+    }
+    // Add or replace with selected w3w marker
     if (_w3wMarker != null) {
       allMarkers.add(_w3wMarker!);
     }

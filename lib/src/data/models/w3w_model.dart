@@ -10,6 +10,7 @@ class W3WModel extends W3WEntity {
     super.language,
     super.city,
     super.state,
+    super.address,
   });
 
   factory W3WModel.fromJson(Map<String, dynamic> json) {
@@ -35,15 +36,33 @@ class W3WModel extends W3WEntity {
       }
     }
 
+    final area = nearestPlace;
+    final country = json['country'] as String?;
+
+    // Build address from area/city, state, and country
+    final addressParts = <String>[];
+    final addressArea = area.isNotEmpty ? area : city;
+    if (addressArea != null && addressArea.isNotEmpty) {
+      addressParts.add(addressArea);
+    }
+    if (state != null && state.isNotEmpty) {
+      addressParts.add(state);
+    }
+    if (country != null && country.isNotEmpty) {
+      addressParts.add(country);
+    }
+    final address = addressParts.isNotEmpty ? addressParts.join(', ') : null;
+
     return W3WModel(
       words: json['words'] ?? '',
       lat: (json['coordinates']?['lat'] ?? 0).toDouble(),
       lng: (json['coordinates']?['lng'] ?? 0).toDouble(),
-      country: json['country'] ?? '',
-      area: nearestPlace,
+      country: country ?? '',
+      area: area,
       language: json['language'] ?? 'en',
       city: city,
       state: state,
+      address: address,
     );
   }
 }

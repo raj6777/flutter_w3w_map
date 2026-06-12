@@ -203,6 +203,9 @@ class _MapScreenState extends State<MapScreen> {
           child: W3WGoogleMap(
             initialCameraPosition: _initialCameraPosition,
             onW3WSelected: (w3w) {
+              // Access the full address from the w3w model
+              final fullAddress = w3w.address;
+              print('Selected address: $fullAddress');
               setState(() {
                 _selectedW3W = w3w;
               });
@@ -258,14 +261,24 @@ class _MapScreenState extends State<MapScreen> {
               color: Colors.blue,
             ),
           ),
-          const SizedBox(height: 4),
-          Text(
-            "Coordinates: ${_selectedW3W!.getCoordinatesString()}",
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey[600],
-            ),
-          ),
+           const SizedBox(height: 4),
+           Text(
+             "Coordinates: ${_selectedW3W!.getCoordinatesString()}",
+             style: TextStyle(
+               fontSize: 12,
+               color: Colors.grey[600],
+             ),
+           ),
+           if (_selectedW3W!.address != null) ...[
+             const SizedBox(height: 8),
+             Text(
+               "Full Address: ${_selectedW3W!.address}",
+               style: TextStyle(
+                 fontSize: 12,
+                 color: Colors.grey[700],
+               ),
+             ),
+           ],
         ],
       ),
     );
